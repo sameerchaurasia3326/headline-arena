@@ -56,11 +56,16 @@ export async function initHeadlineFlag() {
   const identity = getVisitorId();
 
   try {
-    await flagsmith.init({
-      environmentID,
-      identity,
-      enableEvents: true,
-    });
+    await Promise.race([
+      flagsmith.init({
+        environmentID,
+        identity,
+        enableEvents: true,
+      }),
+      new Promise((_, reject) =>
+        setTimeout(() => reject(new Error("Flagsmith init timeout")), 2500)
+      ),
+    ]);
 
     // getExperimentFlag evaluates the flag and records a $flag_exposure event
     // when the identity is enrolled in the flag's experiment.
