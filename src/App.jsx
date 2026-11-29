@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import {
   getVariantName,
   initHeadlineFlag,
+  resetVisitorAndReload,
   shouldShowDebugBadge,
   trackBounced,
   trackCtaClick,
@@ -231,6 +232,7 @@ function InteractivePreview({ activeFeature }) {
 
 export default function App() {
   const [headline, setHeadline] = useState(null);
+  const [flagSource, setFlagSource] = useState("flagsmith");
   const [joined, setJoined] = useState(false);
   const [activeFeature, setActiveFeature] = useState("plans");
   const joinedRef = useRef(false);
@@ -246,6 +248,7 @@ export default function App() {
     initHeadlineFlag().then((result) => {
       if (active) {
         setHeadline(result.headline);
+        setFlagSource(result.source);
       }
     });
 
@@ -301,7 +304,15 @@ export default function App() {
           </a>
 
           {showDebug && (
-            <span className="debug-badge">Variant: {variantName}</span>
+            <button
+              type="button"
+              className="debug-badge"
+              onClick={resetVisitorAndReload}
+              title="Click to simulate a new visitor"
+            >
+              Variant: {variantName}
+              {flagSource === "fallback" ? " (fallback)" : ""} &middot; New visitor
+            </button>
           )}
         </div>
       </header>

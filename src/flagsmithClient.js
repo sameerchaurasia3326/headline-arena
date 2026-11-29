@@ -26,6 +26,15 @@ export function getVisitorId() {
   }
 }
 
+export function resetVisitorAndReload() {
+  try {
+    localStorage.setItem("visitor_id", crypto.randomUUID());
+  } catch {
+    // Ignore storage errors
+  }
+  window.location.reload();
+}
+
 export function shouldShowDebugBadge() {
   try {
     const params = new URLSearchParams(window.location.search);

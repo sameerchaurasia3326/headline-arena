@@ -98,11 +98,17 @@ body {
 .debug-badge {
   font-size: 0.75rem;
   font-weight: 600;
-  padding: 0.25rem 0.7rem;
+  padding: 0.3rem 0.75rem;
   border-radius: 999px;
   background: var(--badge-bg);
   color: var(--badge-text);
   border: 1px solid #c7d2fe;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.debug-badge:hover {
+  background: #e0e7ff;
 }
 
 /* Hero */
